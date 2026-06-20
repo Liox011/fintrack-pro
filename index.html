@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack Pro - Control de Gastos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>💰 FinTrack Pro</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+                <button class="nav-btn" data-view="transactions">Transacciones</button>
+                <button class="nav-btn" data-view="reports">Reportes</button>
+                <button class="nav-btn premium" data-view="premium">⭐ Premium</button>
+            </nav>
+        </header>
+
+        <main id="dashboard" class="view active">
+            <div class="summary-cards">
+                <div class="card income">
+                    <h3>Ingresos del Mes</h3>
+                    <p class="amount" id="total-income">$0.00</p>
+                </div>
+                <div class="card expense">
+                    <h3>Gastos del Mes</h3>
+                    <p class="amount" id="total-expense">$0.00</p>
+                </div>
+                <div class="card balance">
+                    <h3>Balance</h3>
+                    <p class="amount" id="total-balance">$0.00</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Agregar Transacción</h3>
+                    <form id="transaction-form">
+                        <input type="text" id="description" placeholder="Descripción" required>
+                        <input type="number" id="amount" placeholder="Monto" step="0.01" required>
+                        <select id="type" required>
+                            <option value="income">Ingreso</option>
+                            <option value="expense">Gasto</option>
+                        </select>
+                        <select id="category" required>
+                            <option value="salary">Salario</option>
+                            <option value="food">Alimentación</option>
+                            <option value="transport">Transporte</option>
+                            <option value="entertainment">Entretenimiento</option>
+                            <option value="bills">Servicios</option>
+                            <option value="other">Otro</option>
+                        </select>
+                        <input type="date" id="date" required>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>Distribución de Gastos</h3>
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+        </main>
+
+        <main id="transactions" class="view">
+            <div class="card">
+                <h3>Historial de Transacciones</h3>
+                <div class="filters">
+                    <input type="month" id="filter-month">
+                    <select id="filter-category">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                </div>
+                <table id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Descripción</th>
+                            <th>Categoría</th>
+                            <th>Tipo</th>
+                            <th>Monto</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-list"></tbody>
+                </table>
+            </div>
+        </main>
+
+        <main id="premium" class="view">
+            <div class="premium-hero">
+                <h2>⭐ Desbloquea FinTrack Pro</h2>
+                <p>Accede a análisis avanzados, predicciones y más</p>
+                <div class="pricing">
+                    <div class="price-card">
+                        <h3>Mensual</h3>
+                        <p class="price">$4.99/mes</p>
+                        <button class="btn-primary">Suscribirse</button>
+                    </div>
+                    <div class="price-card popular">
+                        <h3>Anual</h3>
+                        <p class="price">$39.99/año</p>
+                        <p class="save">Ahorra 33%</p>
+                        <button class="btn-primary">Suscribirse</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="ad-banner">
+        <p>Espacio para publicidad - Versión Gratuita</p>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+</html>
+
